@@ -43,15 +43,21 @@ Talking points:
 - In this demo, `ComposeGreeting` intentionally fails on attempt 1 when `--retry-demo` is used.
 - The retry is driven by Temporal, not by a custom loop in application code.
 
-### Step 4: Run the happy path
+### Step 4: Connect to Temporal Cloud and run the happy path
 
 ```bash
+export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
+export TEMPORAL_NAMESPACE="<namespace_id>.<account_id>"
+export TEMPORAL_API_KEY="<your-api-key>"
 go run worker/main.go
 ```
 
 In a new terminal:
 
 ```bash
+export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
+export TEMPORAL_NAMESPACE="<namespace_id>.<account_id>"
+export TEMPORAL_API_KEY="<your-api-key>"
 go run client/main.go Jose
 ```
 
@@ -59,10 +65,14 @@ Talking points:
 
 - The Worker picks up tasks from the task queue.
 - The client waits for the result and prints it.
+- We are pointing the same code at Temporal Cloud, not a local dev server.
 
 ### Step 5: Run the retry path
 
 ```bash
+export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
+export TEMPORAL_NAMESPACE="<namespace_id>.<account_id>"
+export TEMPORAL_API_KEY="<your-api-key>"
 go run client/main.go --retry-demo Jose
 ```
 
@@ -73,13 +83,7 @@ Talking points:
 - The Workflow still finishes successfully.
 - This is the main value proposition: durable execution without hand-written retry orchestration.
 
-### Step 6: Open the UI
-
-Open:
-
-```text
-http://localhost:8233
-```
+### Step 6: Open Temporal Cloud
 
 Talking points:
 
@@ -87,6 +91,7 @@ Talking points:
 - Show failed and retried Activity attempts.
 - Show the event history.
 - Point out that the Workflow logic stayed simple.
+- Mention that local dev is still possible, but Cloud is the intended presentation path.
 
 ## Backup explanation if someone asks about determinism
 

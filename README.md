@@ -2,6 +2,8 @@
 
 A small Temporal Go demo built for live presentations, workshops, and quick team walkthroughs.
 
+This repo is intended to run on Temporal Cloud. A local Temporal dev server is still supported as a fallback option.
+
 This sample keeps the code intentionally short while still showing the core Temporal story:
 
 - a Workflow orchestrates the business flow
@@ -34,13 +36,17 @@ That gives you a clean way to show durable execution without writing custom retr
 
 ## Quick Start
 
-### 1. Start the Temporal dev server
+These steps assume the intended presentation path: Temporal Cloud.
+
+### 1. Export Temporal Cloud connection variables
 
 ```bash
-temporal server start-dev
+export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
+export TEMPORAL_NAMESPACE="<namespace_id>.<account_id>"
+export TEMPORAL_API_KEY="<your-api-key>"
 ```
 
-Temporal UI will be available at `http://localhost:8233`.
+If you need help finding those values in Temporal Cloud, use [docs/01-local-setup.md](docs/01-local-setup.md), which now includes the UI steps for copying the Namespace ID, gRPC endpoint, and API key.
 
 ### 2. Start the Worker
 
@@ -63,9 +69,19 @@ cd /Users/josewhite/code/learning/hello-retry-presentation-go
 go run client/main.go --retry-demo Jose
 ```
 
+### Optional fallback: run locally instead
+
+If you want to run the same demo without Temporal Cloud:
+
+```bash
+temporal server start-dev
+```
+
+Then run the same Worker and client commands above without the Cloud environment variables. The local UI will be available at `http://localhost:8233`.
+
 ## What to show in the UI
 
-Open `http://localhost:8233` and show:
+Open the Workflow Execution in Temporal Cloud and show:
 
 - the Workflow Execution timeline
 - the failed first `ComposeGreeting` Activity attempt
@@ -109,7 +125,9 @@ go test ./...
 
 ## Optional: Run on Temporal Cloud
 
-This repo also supports direct environment-variable configuration for Temporal Cloud:
+This repo also supports a local fallback path with `temporal server start-dev`.
+
+Temporal Cloud connection uses:
 
 ```bash
 export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
@@ -119,7 +137,9 @@ export TEMPORAL_API_KEY="<your-api-key>"
 
 Then run the same Worker and client commands as above.
 
-More detail lives in [docs/04-temporal-cloud-optional.md](docs/04-temporal-cloud-optional.md).
+For the full intended presentation path, see [docs/01-local-setup.md](docs/01-local-setup.md).
+
+For Cloud-specific notes, see [docs/04-temporal-cloud-optional.md](docs/04-temporal-cloud-optional.md).
 
 ## References
 

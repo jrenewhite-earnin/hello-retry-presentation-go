@@ -1,6 +1,6 @@
-# Optional: Run the Demo on Temporal Cloud
+# Temporal Cloud Setup Notes
 
-This project defaults to local development. If you want to use Temporal Cloud for the presentation, this project also supports direct environment-variable configuration.
+This project is intended to run on Temporal Cloud for the presentation. This file keeps the Cloud-specific setup in one place.
 
 References:
 
@@ -27,6 +27,28 @@ export TEMPORAL_ADDRESS="<namespace_id>.<account_id>.tmprl.cloud:7233"
 export TEMPORAL_NAMESPACE="<namespace_id>.<account_id>"
 export TEMPORAL_API_KEY="<your-api-key>"
 ```
+
+## Where those values come from
+
+### `TEMPORAL_NAMESPACE`
+
+Copy the full Namespace ID from the Namespace list in the Temporal Cloud UI. The docs describe this as:
+
+```text
+<namespace-name>.<account-id>
+```
+
+### `TEMPORAL_ADDRESS`
+
+Open your Namespace details page in Temporal Cloud, click `Connect`, and copy the gRPC endpoint. The docs recommend the Namespace endpoint format:
+
+```text
+<namespace>.<account>.tmprl.cloud:7233
+```
+
+### `TEMPORAL_API_KEY`
+
+Create a user API key in the Temporal Cloud UI from `Profile Page -> API Keys`, or use an admin-managed key if that matches how your team handles access. Copy it when it is created because the docs note the value is shown only once.
 
 ## Run the Worker and client against Temporal Cloud
 
